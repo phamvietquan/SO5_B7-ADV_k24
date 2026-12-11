@@ -1,0 +1,12 @@
+# Quy ước dự án
+- Hủy lịch là hủy mềm: không dùng `DELETE FROM bookings`, chỉ ghi ISO timestamp vào `cancelled_at` qua `PATCH /api/bookings/:id/cancel`.
+- Mọi danh sách lịch và kiểm tra trùng giờ chỉ tính bản ghi `cancelled_at IS NULL`, sắp xếp theo `date ASC, start_time ASC`.
+- `GET /api/bookings` hỗ trợ lọc theo `?owner=` và `?roomId=` (trả đủ `id`, `roomId`, `roomName`, `owner`, `title`, `date`, `startTime`, `endTime`).
+- Danh sách lịch hiển thị bằng thẻ (`.booking-list` / `.booking-card`), không dùng `<table>`; ngày dạng `"Thứ Hai, 14/12"`, giờ dạng `"09:00–10:00"`.
+- Màu chính `#b3121b`, nút bo góc `8px`; hủy lịch xác nhận ngay trên thẻ bằng nút `"Chắc chắn hủy"`, không dùng `window.confirm()`.
+- Không hardcode dữ liệu mẫu cho phòng hoặc lịch; mọi dữ liệu lấy từ API thật (`/api/rooms`, `/api/bookings`).
+- Thêm màn `"Lịch theo phòng"` vào thanh điều hướng chính; giữ nguyên hành vi 3 màn cũ (`"Phòng họp"`, `"Đặt phòng"`, `"Lịch của tôi"`).
+- Màn `"Lịch theo phòng"` cho chọn một phòng từ `GET /api/rooms` và hiện lịch chưa hủy của phòng đó gồm người đặt (`owner`), nội dung (`title`), ngày và giờ.
+- Màn `"Lịch theo phòng"` chỉ để xem: không có nút sửa, đổi giờ hay hủy lịch trên thẻ.
+- Khi phòng được chọn không có lịch chưa hủy nào, hiển thị khung `.empty-state` có lời nhắn rõ ràng.
+- Không thêm thư viện ngoài; chạy `npm run build` sạch lỗi trước khi hoàn tất.
